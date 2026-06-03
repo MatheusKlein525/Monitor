@@ -1,51 +1,42 @@
-let pressaoAtual = 0;
+let carga = 0;
+const capacidadeMax = 1000;
 
+function atualizarTela() {
+    document.getElementById("valor").innerText = carga;
 
-const pressao = document.getElementById("pressao");
-const mensagem = document.getElementById("mensagem");
-const banner = document.getElementById("bannerCritico");
+    const status = document.getElementById("status");
 
-const btnInjetar = document.getElementById("injetar");
-const btnEscape = document.getElementById("escape");
-
-btnInjetar.addEventListener("click", () => {
-
-    if (pressaoAtual < 30) {
-        pressaoAtual += 5;
-        atualizarSistema();
+    if(carga >= capacidadeMax){
+        status.innerHTML = "⚠ CAPACIDADE MÁXIMA ATINGIDA";
+        status.style.color = "red";
+    }else{
+        status.innerHTML = "Operação Normal";
+        status.style.color = "green";
     }
-
-});
-
-
-btnEscape.addEventListener("click", () => {
-
-    pressaoAtual = 0;
-
-    banner.style.display = "none";
-    mensagem.textContent = "";
-
-    btnInjetar.disabled = false;
-
-    atualizarSistema();
-
-});
-
-
-function atualizarSistema() {
-
-    pressao.textContent = pressaoAtual + " PSI";
-
-    if (pressaoAtual >= 30) {
-
-        pressaoAtual = 30;
-
-        banner.style.display = "flex";
-
-        mensagem.textContent =
-        "ERRO FATAL: PRESSÃO MÁXIMA ATINGIDA.";
-
-        btnInjetar.disabled = true;
-    }
-
 }
+
+function carregar(){
+    if(carga < capacidadeMax){
+        carga += 100;
+
+        if(carga > capacidadeMax){
+            carga = capacidadeMax;
+        }
+    }
+
+    atualizarTela();
+}
+
+function esvaziar(){
+    if(carga > 0){
+        carga -= 100;
+
+        if(carga < 0){
+            carga = 0;
+        }
+    }
+
+    atualizarTela();
+}
+
+atualizarTela();

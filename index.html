@@ -3,25 +3,42 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Monitoramento da Autoclave</title>
+    <title>AgroTop - Silo 04</title>
+
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <div id="bannerCritico">
-        ALERTA: PRESSÃO CRÍTICA
-    </div>
+    <div class="painel">
 
-    <div class="container">
-        <h1>Hospital Saúde Vital</h1>
-        <h2>Monitoramento da Autoclave</h2>
+        <div class="topo">
+            <span>Silo 04 - Monitoramento</span>
+            <span>Capacidade: 1000 kg</span>
+        </div>
 
-        <div id="pressao">0 PSI</div>
+        <div class="conteudo">
 
-        <button id="injetar">Injetar Vapor (+5 PSI)</button>
-        <button id="escape">Abrir Válvula de Escape</button>
+            <div class="gauge">
+                <div class="circulo">
+                    <h1 id="valor">0</h1>
+                    <p>KG</p>
+                </div>
+            </div>
 
-        <p id="mensagem"></p>
+            <div id="status" class="normal">
+                Operação Normal
+            </div>
+
+            <button class="btn-carga" onclick="carregar()">
+                Carregar Silo (+100 kg)
+            </button>
+
+            <button class="btn-retorno" onclick="esvaziar()">
+                Abrir Válvula de Retorno (-100 kg)
+            </button>
+
+        </div>
+
     </div>
 
     <script src="script.js"></script>

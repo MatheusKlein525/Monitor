@@ -1,76 +1,66 @@
-body {
-    font-family: Arial, Helvetica, sans-serif;
-    background-color: #eef5f8;
-    margin: 0;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 100vh;
+body{
+    font-family: Arial, sans-serif;
+    background:#e5e5e5;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
 }
 
-.container {
-    background-color: white;
-    width: 450px;
-    padding: 30px;
-    text-align: center;
-    border-radius: 10px;
-    box-shadow: 0 0 15px rgba(0,0,0,0.2);
+.painel{
+    width:420px;
+    background:white;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 0 15px rgba(0,0,0,.2);
 }
 
-h1 {
-    color: #006699;
+.topo{
+    background:#1976d2;
+    color:white;
+    padding:15px;
+    display:flex;
+    justify-content:space-between;
 }
 
-#pressao {
-    font-size: 50px;
-    font-weight: bold;
-    margin: 25px 0;
-    color: #003366;
+.gauge{
+    width:220px;
+    height:220px;
+    border:12px solid #19c5c5;
+    border-radius:50%;
+    margin:40px auto;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
 }
 
-button {
-    padding: 12px;
-    margin: 8px;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    font-weight: bold;
+#valor{
+    font-size:60px;
 }
 
-#injetar {
-    background-color: #28a745;
-    color: white;
+#status{
+    text-align:center;
+    font-weight:bold;
+    margin-bottom:20px;
 }
 
-#escape {
-    background-color: #dc3545;
-    color: white;
+button{
+    width:90%;
+    margin:10px auto;
+    display:block;
+    padding:15px;
+    font-size:18px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
 }
 
-button:disabled {
-    background-color: gray;
-    cursor: not-allowed;
+button:first-of-type{
+    background:#19c5c5;
+    color:white;
 }
 
-#mensagem {
-    margin-top: 20px;
-    color: red;
-    font-size: 18px;
-    font-weight: bold;
-}
-
-
-
-#bannerCritico {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background-color: red;
-    color: white;
-    font-size: 50px;
-    font-weight: bold;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    z-index: 999;
+button:last-of-type{
+    background:#f0f0f0;
 }
